@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment Submission Portal | DevOps Lab Mid</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo-group">
+                <span class="badge">COMSATS Attock</span>
+                <h2>Assignment Submission Portal</h2>
+            </div>
+            <div class="nav-meta">
+                <span class="course-code">CSC418: DevOps for Cloud Computing</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="intro-card">
+            <h1>DevOps Continuous Integration Portal</h1>
+            <p>Every submission is validated and code changes are automatically tested via GitHub Actions CI pipeline.</p>
+        </div>
+
+        <div class="grid-layout">
+            <!-- Submission Form Section -->
+            <section class="card form-card">
+                <div class="card-header">
+                    <h3>Submit Assignment</h3>
+                    <p class="subtitle">Enter required student and repository details</p>
+                </div>
+
+                <div id="alert-box" class="alert hidden"></div>
+
+                <form id="submission-form" novalidate>
+                    <div class="form-group">
+                        <label for="student_name">Student Full Name <span class="required">*</span></label>
+                        <input type="text" id="student_name" name="student_name" placeholder="e.g. Mian Ameer Muhammad" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg_no">Registration Number <span class="required">*</span></label>
+                        <input type="text" id="reg_no" name="reg_no" placeholder="e.g. FA23-BAI-021" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assignment_title">Assignment Title <span class="required">*</span></label>
+                        <input type="text" id="assignment_title" name="assignment_title" placeholder="e.g. DevOps Lab Mid - CI Pipeline" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="submission_url">Submission URL (Repository / Project) <span class="required">*</span></label>
+                        <input type="url" id="submission_url" name="submission_url" placeholder="https://github.com/mianameer314/devops-lab-mid" required>
+                        <span class="hint">Must be a valid HTTP or HTTPS URL</span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="submit-btn" class="btn btn-primary">
+                            <span class="btn-text">Submit Assignment</span>
+                        </button>
+                        <button type="button" id="reset-btn" class="btn btn-secondary">Clear</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Submissions Table Section -->
+            <section class="card list-card">
+                <div class="card-header flex-between">
+                    <div>
+                        <h3>Submitted Assignments</h3>
+                        <p class="subtitle">Live records from portal storage</p>
+                    </div>
+                    <span id="submission-counter" class="counter-badge">0 Submissions</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Student</th>
+                                <th>Reg No</th>
+                                <th>Assignment Title</th>
+                                <th>Submission Link</th>
+                                <th>Timestamp</th>
+                            </tr>
+                        </thead>
+                        <tbody id="submissions-tbody">
+                            <tr id="empty-row">
+                                <td colspan="6" class="text-center text-muted">No submissions recorded yet. Submit the form above to add a record.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>COMSATS University Islamabad, Attock Campus &bull; DevOps Lab Mid Project &bull; Student: <strong>FA23-BAI-021</strong></p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
+
