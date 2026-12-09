@@ -53,7 +53,7 @@ def validate_submission_payload(data: dict):
     if not name:
         return False, "Student name is required."
 
-    if False: # deliberate defect
+    if not reg_no:
         return False, "Missing registration number. Registration number is required."
 
     if not title:
